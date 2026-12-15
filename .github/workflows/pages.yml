@@ -1,4 +1,4 @@
-name: Deploy Barcelona guide to GitHub Pages
+name: Deploy unified experience to GitHub Pages
 
 on:
   push:
@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -21,16 +21,36 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
+      - name: Checkout main application
         uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - name: Integrate the original storybook into this repository
+        run: |
+          set -e
+          git clone --depth 1 https://github.com/ZackCrwn/nuestra-historia-andrea.git /tmp/nuestra-historia
+          mkdir -p historia
+          cp /tmp/nuestra-historia/index.html historia/index.html
+          cp /tmp/nuestra-historia/style.css historia/style.css
+          cp /tmp/nuestra-historia/script.js historia/script.js
+          cp /tmp/nuestra-historia/sorpresa.html historia/sorpresa.html
+          rm -rf historia/assets
+          cp -a /tmp/nuestra-historia/assets historia/assets
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add historia
+          if ! git diff --cached --quiet; then
+            git commit -m "Integrate original storybook and all media assets"
+            git push origin HEAD:main
+          fi
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Write deployed version
-        run: echo "{\"version\":\"${GITHUB_SHA}\"}" > version.json
-      - name: Upload site
+        run: echo "{\"version\":\"$GITHUB_SHA\",\"unified\":true}" > version.json
+      - name: Upload complete unified site
         uses: actions/upload-pages-artifact@v3
         with:
           path: "."
-      - name: Deploy
+      - name: Deploy unified experience
         id: deployment
         uses: actions/deploy-pages@v4
