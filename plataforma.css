@@ -3,3 +3,40 @@
 
 /* Identidad oficial Nuestra Historia */
 .nav .brand{width:170px;height:58px;flex:0 0 170px;display:flex;align-items:center}.nav .brand img{display:block;width:100%;height:auto;max-height:56px;object-fit:contain;object-position:left center}.footer-logo{display:block;width:145px}.footer-logo img{width:100%;height:auto;display:block}
+/* Sistema visual unificado: Nuestra Historia */
+:root{--bg:#08060d;--panel:#151020;--muted:#c4b4d2;--red:#c58af2;--white:#fbf5ff}
+body{background:radial-gradient(ellipse at 50% -18%,#29143b 0%,#100b19 42%,#08060d 78%);color:var(--white)}
+.nav{background:linear-gradient(180deg,rgba(8,6,13,.98),rgba(13,8,21,.84),transparent)}
+.nav .brand{width:184px;height:66px;flex:0 0 184px;display:flex;align-items:center;overflow:visible}
+.nav .brand img{width:100%;height:100%;max-height:none;object-fit:contain;object-position:left center;filter:drop-shadow(0 0 8px rgba(191,116,255,.5))}
+.nav nav{color:#d4c2e3}.nav nav a:hover,.nav nav .selected{color:#f4dcff;text-shadow:0 0 12px #c58af2}
+.profile-dot{background:linear-gradient(135deg,#e7c4ff,#8c43c5);box-shadow:0 0 12px #a85be0}
+.hero{background:#0b0711}
+.hero-bg{background-image:linear-gradient(90deg,rgba(8,6,13,.92),rgba(14,8,22,.58) 48%,rgba(8,6,13,.15)),linear-gradient(0deg,#08060d 0%,transparent 38%,rgba(8,6,13,.35)),url('https://zackcrwn.github.io/nuestra-historia-andrea/assets/nuestro-cielo-boda.jpg');filter:saturate(.82)}
+.hero-shade{background:linear-gradient(0deg,var(--bg),transparent 22%,transparent 78%,#08060d99)}
+.eyebrow,.hero-meta,.hero-note span{color:#d0b6e3}
+.hero h1 em,.final-banner em{color:#d9aaff;text-shadow:0 0 28px rgba(181,104,239,.3)}
+.tag{border-color:#9c6ac0;color:#f0d8ff}
+.btn.primary{background:linear-gradient(135deg,#f2dfff,#c48bea 60%,#9452c4);color:#1a0e24;box-shadow:0 0 24px rgba(171,91,226,.28)}
+.btn.primary:hover{filter:brightness(1.1);box-shadow:0 0 30px rgba(193,122,245,.5)}
+.btn.ghost{background:rgba(38,22,53,.65);border-color:#76508e;color:#f4e7ff}
+.section h2,.continue-info h3{color:#fbf4ff}
+.section-head .eyebrow{color:#c59bdd}
+.section-head>a,.muted{color:#c5b0d6}
+.continue-card{background:linear-gradient(135deg,#1c1428,#110d19);border:1px solid #49315d;box-shadow:0 12px 40px rgba(0,0,0,.25)}
+.poster{border:1px solid rgba(198,145,237,.22);box-shadow:inset 0 0 35px rgba(120,65,157,.12)}
+.poster:before{background:linear-gradient(0deg,rgba(9,5,15,.96),rgba(21,10,32,.08) 95%)}
+.poster-kicker{color:#e5c4fa}
+.shelf-item .thumb{border:1px solid rgba(207,159,242,.32);box-shadow:0 8px 24px rgba(0,0,0,.22)}
+.thumb-book{background:radial-gradient(circle at 50% 15%,#51355f,#21172b 72%);color:#f0d9ff}
+.thumb-trip{background:linear-gradient(145deg,#443253,#171020);color:#f6eaff}
+.thumb-letter{background:linear-gradient(135deg,#59406b,#25182f);color:#f7e7ff}
+.thumb-secret{background:radial-gradient(circle,#633d7d,#130d1c);color:#f6dcff}
+.shelf-item strong{color:#f4eaff}.shelf-item small{color:#bda9ce}
+.final-banner{border-color:#65427d;background:radial-gradient(ellipse at 50% 0,#44275a 0%,#1c1228 48%,#0d0914 100%);box-shadow:0 0 45px rgba(132,73,177,.13)}
+.final-banner .eyebrow{color:#d9b5f0}
+footer{border-top:1px solid #3c294d;color:#c2aecf;background:#0b0711}
+.footer-logo{filter:drop-shadow(0 0 8px rgba(191,116,255,.35))}
+.progress{background:#382744}.progress span{background:linear-gradient(90deg,#9b5ac7,#e0b6ff);box-shadow:0 0 12px #bb7ce9}
+.play{background:#f1dcff;color:#261331;box-shadow:0 0 24px rgba(198,138,242,.5)}
+@media(max-width:760px){.nav{background:linear-gradient(180deg,rgba(8,6,13,.98),rgba(13,8,21,.9),transparent);gap:13px}.nav .brand{width:130px;flex-basis:130px;height:55px}.nav nav{gap:12px}.nav nav a{font-size:9px}.profile-dot{width:22px;height:22px}}
